@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# 대회 데이터 (재배포 대상 아님)
+snuaichallenge_data/
+data_train/
+data_test/
+*.csv
+
+# 모델 가중치 · 체크포인트
+models/
+checkpoints/
+weights/
+outputs/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# 학습 로그
+runs/
+wandb/
+lightning_logs/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 시크릿
+.env
+kaggle.json

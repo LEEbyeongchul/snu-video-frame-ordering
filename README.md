@@ -11,6 +11,16 @@
 - 모델: Qwen3-VL-4B를 4bit QLoRA로 파인튜닝
 - 학습 환경: RTX 5060 노트북(VRAM 8GB), 1 epoch에 약 8시간 30분
 
+## 나의 역할
+
+이미지 전처리를 주로 맡았고, 모델링에도 일부 참여했습니다.
+
+- 이미지 4장을 두 장씩 짝지어 CLIP 거리와 픽셀 차이(MSE)를 계산했습니다.
+- CLIP 거리 0.20을 기준으로 비슷한 장면인지 나누고, 장면이 몇 번 바뀌는지 표시했습니다. ([코드](scripts/clip_labeling_model.py))
+- OWL-ViT로 물체를 찾아 위치 변화를 힌트로 쓰는 방법도 실험했습니다.
+
+CLIP으로 찾은 장면 전환을 모델에 힌트로 넣었을 때는 정확도가 오르지 않았습니다. 그래서 최종 모델에는 넣지 않고 오답 유형을 분석하는 데 썼습니다.
+
 ## 결과
 
 | | 정확도 |
@@ -101,6 +111,6 @@ python kaggle/INFER_ONLY_K4.py
 
 ## 팀
 
-전처리, 학습, 추론을 세 명이 함께 진행했습니다. 대회가 끝난 뒤 코드와 기록을 정리한 저장소이고, 원본은 [Song-exp/SNU_Challenge](https://github.com/Song-exp/SNU_Challenge)입니다. 개발할 때 Claude Code를 보조 도구로 썼습니다.
+세 명이 함께 진행했습니다. 대회가 끝난 뒤 코드와 기록을 정리한 저장소이고, 원본은 [Song-exp/SNU_Challenge](https://github.com/Song-exp/SNU_Challenge)입니다. 개발할 때 Claude Code를 보조 도구로 썼습니다.
 
 라이선스는 [MIT](LICENSE)이며 대회 데이터는 포함되지 않습니다.
